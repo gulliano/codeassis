@@ -14,6 +14,7 @@
                         primary: '#F59E0B',
                         secondary: '#F3F4F6',
                         dark: '#1F2937',
+                        'selected-bg': '#FBF2E4',
                     },
                     fontFamily: {
                         sans: ['Poppins', 'sans-serif'],
@@ -82,21 +83,36 @@
         <div class="flex-1 p-8">
             <!-- Search and Filters -->
             <div class="mb-8">
-                <div class="relative mb-4">
-                    <input type="text" placeholder="Search category or menu" class="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 absolute left-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                    </svg>
+                <div class="flex items-center space-x-4 mb-4 w-2/3">
+                    <div class="relative flex-grow">
+                        <input type="text" placeholder="Search category or menu" class="w-full pr-10 pl-4 py-2 rounded-full border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 absolute right-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </div>
+                    <p class="text-primary text-sm flex-shrink-0">5 items out of stocks</p>
                 </div>
-                
-                <p class="text-primary text-sm mb-4">5 items out of stocks</p>
-                
                 <div class="flex space-x-2">
-                    <button class="px-4 py-2 bg-primary text-white rounded-lg">Pizza</button>
-                    <button class="px-4 py-2 bg-secondary text-gray-700 rounded-lg">Burger</button>
-                    <button class="px-4 py-2 bg-secondary text-gray-700 rounded-lg">Rice</button>
-                    <button class="px-4 py-2 bg-secondary text-gray-700 rounded-lg">Snacks</button>
-                    <button class="px-4 py-2 bg-secondary text-gray-700 rounded-lg">Drinks</button>
+                    <button class="px-4 py-2 bg-selected-bg text-primary rounded-full flex items-center space-x-2">
+                        <img src="images/pizza.png" alt="Pizza" class="w-6 h-6">
+                        <span>Pizza</span>
+                    </button>
+                    <button class="px-4 py-2 bg-secondary text-gray-700 rounded-full flex items-center space-x-2">
+                        <img src="images/burger.png" alt="Burger" class="w-6 h-6">
+                        <span>Burger</span>
+                    </button>
+                    <button class="px-4 py-2 bg-secondary text-gray-700 rounded-full flex items-center space-x-2">
+                        <img src="images/rice.png" alt="Rice" class="w-6 h-6">
+                        <span>Rice</span>
+                    </button>
+                    <button class="px-4 py-2 bg-secondary text-gray-700 rounded-full flex items-center space-x-2">
+                        <img src="images/snacks.png" alt="Snacks" class="w-6 h-6">
+                        <span>Snacks</span>
+                    </button>
+                    <button class="px-4 py-2 bg-secondary text-gray-700 rounded-full flex items-center space-x-2">
+                        <img src="images/drinks.png" alt="Drinks" class="w-6 h-6">
+                        <span>Drinks</span>
+                    </button>
                 </div>
             </div>
             
@@ -153,7 +169,7 @@
         </div>
 
         <!-- Order Summary -->
-        <div class="w-96 bg-white p-6 shadow-md">
+        <div class="w-96 bg-white p-6 shadow-md flex flex-col">
             <div class="flex justify-between items-center mb-6">
                 <div>
                     <h2 class="font-bold text-lg">#907653</h2>
@@ -165,76 +181,82 @@
                 </div>
             </div>
             
-            <div class="border-b border-gray-200 pb-4 mb-4">
-                <div class="flex justify-between mb-2">
-                    <div>
-                        <h4 class="font-medium">American Favorite</h4>
-                        <p class="text-gray-500 text-sm">Crust: Stuffed Crust Soils</p>
-                        <p class="text-gray-500 text-sm">Extras: Extra Mozzarella</p>
+            <!-- Scrollable Item List -->
+            <div class="flex-grow overflow-y-auto">
+                <div class="border-b border-gray-200 pb-4 mb-4">
+                    <div class="flex justify-between mb-2">
+                        <div>
+                            <h4 class="font-medium">American Favorite</h4>
+                            <p class="text-gray-500 text-sm">Crust: Stuffed Crust Soils</p>
+                            <p class="text-gray-500 text-sm">Extras: Extra Mozzarella</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-medium">$4.87</p>
+                            <div class="flex items-center justify-end space-x-2 mt-1">
+                                <button class="text-gray-500">-</button>
+                                <span>1</span>
+                                <button class="text-gray-500">+</button>
+                            </div>
+                        </div>
                     </div>
-                    <div class="text-right">
-                        <p class="font-medium">$4.87</p>
-                        <div class="flex items-center justify-end space-x-2 mt-1">
-                            <button class="text-gray-500">-</button>
-                            <span>1</span>
-                            <button class="text-gray-500">+</button>
+                </div>
+                
+                <div class="border-b border-gray-200 pb-4 mb-4">
+                    <div class="flex justify-between mb-2">
+                        <div>
+                            <h4 class="font-medium">Super Supreme</h4>
+                            <p class="text-gray-500 text-sm">Crust: Stuffed Crust Cheese</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-medium">$5.75</p>
+                            <div class="flex items-center justify-end space-x-2 mt-1">
+                                <button class="text-gray-500">-</button>
+                                <span>1</span>
+                                <button class="text-gray-500">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="border-b border-gray-200 pb-4 mb-4">
+                    <div class="flex justify-between mb-2">
+                        <div>
+                            <h4 class="font-medium">Favorite Cheese</h4>
+                            <p class="text-gray-500 text-sm">Crust: Stuffed Crust Soils</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-medium">$8.75</p>
+                            <div class="flex items-center justify-end space-x-2 mt-1">
+                                <button class="text-gray-500">-</button>
+                                <span>1</span>
+                                <button class="text-gray-500">+</button>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
             
-            <div class="border-b border-gray-200 pb-4 mb-4">
-                <div class="flex justify-between mb-2">
-                    <div>
-                        <h4 class="font-medium">Super Supreme</h4>
-                        <p class="text-gray-500 text-sm">Crust: Stuffed Crust Cheese</p>
+            <!-- Totals and Action Button -->
+            <div class="flex-shrink-0 pt-4 border-t border-gray-200">
+                <div class="mb-6">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-gray-600">Items</span>
+                        <span>$28.67</span>
                     </div>
-                    <div class="text-right">
-                        <p class="font-medium">$5.75</p>
-                        <div class="flex items-center justify-end space-x-2 mt-1">
-                            <button class="text-gray-500">-</button>
-                            <span>1</span>
-                            <button class="text-gray-500">+</button>
-                        </div>
+                    <div class="flex justify-between mb-2">
+                        <span class="text-gray-600">Tax (10%)</span>
+                        <span>$2.86</span>
+                    </div>
+                    <div class="flex justify-between font-bold text-lg">
+                        <span>Total</span>
+                        <span>$31.53</span>
                     </div>
                 </div>
+                
+                <button class="w-full bg-primary text-white py-3 rounded-lg font-medium hover:bg-opacity-90 transition-colors">
+                    Print Bills
+                </button>
             </div>
-            
-            <div class="border-b border-gray-200 pb-4 mb-4">
-                <div class="flex justify-between mb-2">
-                    <div>
-                        <h4 class="font-medium">Favorite Cheese</h4>
-                        <p class="text-gray-500 text-sm">Crust: Stuffed Crust Soils</p>
-                    </div>
-                    <div class="text-right">
-                        <p class="font-medium">$8.75</p>
-                        <div class="flex items-center justify-end space-x-2 mt-1">
-                            <button class="text-gray-500">-</button>
-                            <span>1</span>
-                            <button class="text-gray-500">+</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="mb-6">
-                <div class="flex justify-between mb-2">
-                    <span class="text-gray-600">Items</span>
-                    <span>$28.67</span>
-                </div>
-                <div class="flex justify-between mb-2">
-                    <span class="text-gray-600">Tax (10%)</span>
-                    <span>$2.86</span>
-                </div>
-                <div class="flex justify-between font-bold text-lg">
-                    <span>Total</span>
-                    <span>$31.53</span>
-                </div>
-            </div>
-            
-            <button class="w-full bg-primary text-white py-3 rounded-lg font-medium hover:bg-opacity-90 transition-colors">
-                Print Bills
-            </button>
         </div>
     </div>
 </body>
